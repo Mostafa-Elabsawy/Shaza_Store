@@ -1,7 +1,7 @@
 @if (variant() === 'sidebar') {
 <!-- Desktop sidebar -->
-<div class="sticky top-28 overflow-y-auto scrollbar-thin border rounded-lg border-border-hairline bg-surface-container-low p-space-md shadow-[0_4px_20px_rgba(1,17,13,0.5)]">
-    <div class="mb-space-md flex items-center justify-between border-b border-border-hairline/60 pb-space-sm">
+<div class="sticky top-28 overflow-y-auto max-h-full h-auto scrollbar-thin border rounded-lg border-border-hairline bg-surface-container-low  shadow-[0_4px_20px_rgba(1,17,13,0.5)] ">
+    <div class="sticky top-0 bg-surface-container-low w-full mb-space-md flex items-center justify-between border-b p-space-md border-border-hairline pb-space-sm">
         <h2 class="font-headline-sm text-headline-sm text-cream-parchment">
             Preferences
             <i class="fas fa-filter font-semibold text-sm text-gold-champagne"></i>
@@ -11,7 +11,10 @@
             Clear All
         </button>
     </div>
-    <ng-container [ngTemplateOutlet]="fields" />
+    <div class="p-space-md">
+
+        <ng-container [ngTemplateOutlet]="fields" />
+    </div>
 </div>
 } @else {
 <!-- Mobile bottom sheet -->
@@ -94,7 +97,7 @@
             </legend>
             <div class="mb-space-xs flex items-center justify-between font-label-caps text-label-caps text-gold-champagne">
                 <span>${{ priceMin }}</span>
-                <span class="text-gold-shimmer">Up to ${{ maxPrice() }}</span>
+                <span class="text-gold-shimmer"> ${{ maxPrice() }}</span>
                 <span>${{ priceMax }}</span>
             </div>
             <input type="range" [min]="priceMin" [max]="priceMax" step="5" [value]="maxPrice()" (input)="onPrice($event)" aria-label="Maximum price" class="w-full cursor-pointer accent-gold-antique" />

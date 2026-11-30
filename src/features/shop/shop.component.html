@@ -1,4 +1,4 @@
-<section class="w-full pt-22 bg-surface min-h-screen px-2">
+<section class="w-full  bg-surface min-h-screen px-2">
 
     <!--  Intro -->
     <section class="w-full bg-surface-dim pt-space-lg lg:pt-space-xl">
@@ -35,8 +35,8 @@
             <div class="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-gutter-desktop">
 
                 <!-- Desktop sidebar -->
-                <aside class="hidden lg:block mt-16" aria-label="Filters">
-                    <app-filter variant="sidebar"  [(selFamilies)]="selFamilies" [(selConcentrations)]="selConcentrations" [(selSizes)]="selSizes" [(maxPrice)]="maxPrice" />
+                <aside class="hidden lg:block sticky top-22 h-[calc(100vh-100px)] mt-16" aria-label="Filters">
+                    <app-filter class="overflow-hidden" variant="sidebar"  [(selFamilies)]="selFamilies" [(selConcentrations)]="selConcentrations" [(selSizes)]="selSizes" [(maxPrice)]="maxPrice" />
                 </aside>
 
                 <!-- Products column -->

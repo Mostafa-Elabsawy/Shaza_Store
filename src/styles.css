@@ -69,7 +69,7 @@
   --color-outline-variant: rgba(197, 168, 128, 0.22);
   --color-border-hairline: rgba(212, 175, 55, 0.432);
 
-  --color-error: #ffb4ab;
+  --color-error: var(--color-red-400);
   --color-on-error: #690005;
   --color-error-container: #93000a;
   --color-on-error-container: #ffdad6;
@@ -145,7 +145,7 @@
 
   --text-label-caps: 0.6875rem;
   --text-label-caps--line-height: 1.2;
-  --text-label-caps--letter-spacing: 0.25em;
+  --text-label-caps--letter-spacing: 0.1em;
   --text-label-caps--font-weight: 500;
 
   --text-label-price: 0.875rem;
@@ -190,7 +190,7 @@
   /* --font-display: 'EB Garamond', serif;
   --font-interface: 'DM Sans', sans-serif; */
 
-  --page-background: #041712;
+  --page-background: var(--color-emerald-abyss);
   --page-foreground: #f7f3eb;
 
   --border-subtle: rgba(197, 168, 128, 0.22);
@@ -215,12 +215,12 @@
 
   html {
     scroll-behavior: smooth;
-    /* background: var(--page-background); */
+    background: var(--page-background);
   }
 
   body {
     margin: 0;
-    /* background: var(--page-background); */
+    background: var(--page-background);
     /* background-image: url('/bg.png'); */
     /* background-size: cover;
     background-repeat: repeat-x;
@@ -231,7 +231,7 @@
     font-size: 1.0625rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    height: 300vh;
+    /* height: 300vh; */
   }
 
   h1,
@@ -302,112 +302,48 @@
 /* =========================================================
    4. REUSABLE COMPONENT CLASSES
    ========================================================= */
-
-@layer components {
-  .page-container {
-    width: min(100% - 3rem, 90rem);
-    margin-inline: auto;
+@layer components{
+     .auth-field {
+    @apply flex flex-col gap-1.5;
   }
 
-  .section-spacing {
-    padding-block: 5rem;
+  /* Field label */
+  .auth-label {
+    @apply font-label-caps text-label-caps text-primary-fixed-dim capitalize;
   }
 
-  .eyebrow {
-    font-family: var(--font-interface);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
+  /* Required / optional indicators */
+  .auth-field-hint {
+    @apply font-interface text-[10px] leading-[14px] font-medium tracking-widest capitalize;
   }
 
-  .luxury-divider {
-    border: 0;
-    border-top: 3px solid var(--border-subtle);
+  /* Input wrapper */
+  .auth-input-wrapper {
+    @apply relative flex items-center;
   }
 
-  .gold-divider {
-    border: 0;
-    border-top: 1px solid var(--border-gold);
+  /* Input */
+  .auth-input {
+    @apply w-full bg-surface-container-high px-4 py-3.5
+    text-on-surface font-interface text-body-muted font-light
+    placeholder:text-outline/60 rounded focus:outline-none
+    focus:bg-surface-container-highest transition-all duration-300;
   }
 
-  .luxury-button {
-    display: inline-flex;
-    min-height: 3rem;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    padding: 0.875rem 1.5rem;
-    border: 1px solid var(--color-gold-antique);
-    border-radius: 2px;
-    background: var(--color-gold-antique);
-    color: var(--color-emerald-abyss);
-    font-family: var(--font-interface);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    transition:
-      background var(--transition-fast),
-      color var(--transition-fast),
-      border-color var(--transition-fast);
+  /* Input icon */
+  .auth-input-icon {
+    @apply absolute right-4 text-outline/50 pointer-events-none text-lg;
   }
 
-  .luxury-button:hover {
-    border-color: var(--color-gold-shimmer);
-    background: var(--color-gold-shimmer);
+  /* Password visibility button */
+  .auth-password-toggle {
+    @apply absolute right-3.5 text-outline/60 hover:text-secondary
+    transition-colors flex items-center;
   }
 
-  .luxury-button-outline {
-    background: transparent;
-    color: var(--color-cream-parchment);
-  }
-
-  .luxury-button-outline:hover {
-    background: var(--color-gold-antique);
-    color: var(--color-emerald-abyss);
-  }
-
-  .luxury-input {
-    width: 100%;
-    min-height: 3rem;
-    padding: 0.75rem 0;
-    border: 0;
-    border-bottom: 1px solid var(--border-subtle);
-    border-radius: 0;
-    background: transparent;
-    color: var(--color-cream-parchment);
-    outline: none;
-    transition: border-color var(--transition-fast);
-  }
-
-  .luxury-input::placeholder {
-    color: var(--color-on-surface-variant);
-    opacity: 0.75;
-  }
-
-  .luxury-input:focus {
-    border-bottom-color: var(--color-gold-antique);
+  /* Validation message */
+  .auth-error {
+    @apply font-interface text-[10px] leading-[14px] font-medium text-error;
   }
 }
 
-/* =========================================================
-   5. RESPONSIVE DEFAULTS
-   ========================================================= */
-
-@media (min-width: 768px) {
-  .page-container {
-    width: min(100% - 6rem, 90rem);
-  }
-
-  .section-spacing {
-    padding-block: 7rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .page-container {
-    width: min(100% - 10rem, 90rem);
-  }
-}

@@ -2,18 +2,42 @@ import { Routes } from '@angular/router';
 import { NavbarComponent } from '../shared/components/navbar/navbar.component';
 import { HomeComponent } from '../features/home/home.component';
 import { ShopComponent } from '../features/shop/shop.component';
+import { LoginComponent } from '../features/login/login.component';
+import { RegisterComponent } from '../features/register/register.component';
+import { MainComponent } from '../layout/main/main.component';
+import { AuthComponent } from '../layout/auth/auth.component';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'home',
-    pathMatch: 'full',
+    component: MainComponent,
+    children: [
+      {
+        path: '',
+        redirectTo: 'home',
+        pathMatch: 'full',
+      },
+      {
+        path: 'home',
+        component: HomeComponent,
+      },
+      {
+        path: 'shop',
+        component: ShopComponent,
+      },
+    ],
   },
   {
-    path: 'home',
-    component: HomeComponent,
-  },
-  {
-    path: 'shop',
-	component:ShopComponent
+    path: '',
+    component: AuthComponent,
+    children: [
+      {
+        path: 'login',
+        component: LoginComponent,
+      },
+      {
+        path: 'register',
+        component: RegisterComponent,
+      },
+    ],
   },
 ];

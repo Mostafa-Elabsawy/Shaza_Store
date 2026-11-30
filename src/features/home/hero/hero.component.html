@@ -1,15 +1,15 @@
-<section class="relative max-sm:mt-20 max-sm:pt-30  px-2 py-10 pt-40 w-full overflow-hidden  ">
+<section class="relative  max-sm:pt-30  px-2 pt-40 pb-20 w-full overflow-hidden  ">
 
     <!-- Background: real <img> (reserves space, can be prioritised) + legibility gradients -->
     <div class="absolute inset-0   overflow-hidden " aria-hidden="false">
         <!-- Mobile: < 640px -->
-        <img src="./backgrounds/mobile_center.jpg" alt="Perfume background for mobile" loading="eager" class="block w-full h-full object-cover object-center fade-in-test sm:hidden" />
+        <img src="./backgrounds/mobile_center.jpg" alt="Perfume background for mobile" fetchpriority="high" loading="eager" class="block w-full h-full object-cover object-[center_20%] fade-in-test sm:hidden" />
 
         <!-- Tablet: 640px–1023px -->
-        <img src="./backgrounds/tablet_center.jpg" loading="eager" alt="Perfume background for tablet" class="hidden sm:block lg:hidden w-full h-full object-cover object-center fade-in-test" />
+        <img src="./backgrounds/tablet_center.jpg" loading="eager" fetchpriority="high" alt="Perfume background for tablet" class="hidden sm:block lg:hidden w-full h-full object-cover object-bottom fade-in-test" />
 
         <!-- Desktop: >= 1024px -->
-        <img src="./backgrounds/desktop_right.jpg" loading="eager" alt="Perfume background for desktop" class="hidden lg:block w-full h-full object-cover object-[70%_20%]  fade-in-test" />
+        <img src="./backgrounds/desktop_right.jpg" loading="eager" fetchpriority="high" alt="Perfume background for desktop" class="hidden lg:block w-full h-full object-cover object-[70%_20%]  fade-in-test" />
         <!-- <img src='./image.png' alt="bg" class="w-full h-full object-cover object-[90%_center] opacity-30 animate-[fadeIn_1.2s_ease-out]"> -->
         <!-- <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div> -->
         <div class="absolute inset-0 bg-linear-to-r from-surface via-surface/20   to-transparent"></div>
@@ -20,22 +20,24 @@
         <!-- Main Message -->
         <div class="lg:max-w-3xl w-full max-lg:mx-auto max-lg:text-center flex flex-col max-lg:items-center mb-15 ">
             <!-- Category Label -->
-            <p class="font-interface font-semibold text-xs tracking-[2px] uppercase    text-secondary-fixed-dim mb-space-sm flex items-baseline gap-1">
-                <span class="text-base" aria-hidden="true">✦</span>An Expression of Luxury A SCENT OF YOUR OWN<span class="text-base" aria-hidden="true">✦</span>
+            <p class=" max-sm:hidden font-interface font-semibold text-xs tracking-[2px] uppercase    text-secondary-fixed-dim mb-space-sm flex items-baseline gap-1">
+                <span class="text-base" aria-hidden="true">✦</span>
+                <span class="text-xs max-sm:text-[8px]">An Expression of Luxury A SCENT OF YOUR OWN</span>
+                <span class="text-base" aria-hidden="true">✦</span>
             </p>
             <!-- Hero Heading -->
-            <h1 id="hero-title" class="font-display text-nowrap text-7xl max-sm:text-4xl    text-cream-parchment font-normal  text-balance mb-space-lg">
-                <span class=" text-gold-champagne max-sm:text-[2.75rem] text-shadow-sm text-shadow-surface">SHAZA </span>
+            <h1 id="hero-title" class="font-display text-7xl max-sm:text-5xl    text-cream-parchment font-normal  text-balance mb-space-lg">
+                <span class=" text-gold-champagne max-sm:text-6xl text-shadow-sm text-shadow-surface">SHAZA </span>
                 <br />
                 The Art of Scent.
             </h1>
 
             <!-- Hero Description -->
-            <p class="font-display  max-md:text-center text-body-lead leading-7 text-xl tracking-normal text-cream-parchment max-w-xl mb-14">
-                <span class="max-md:hidden">Discover captivating fragrances chosen for those who appreciate
-                elegance, individuality, and the art of making a lasting impression.
-                Find the scent that speaks to you, from unforgettable evenings to
-                the moments that make everyday life extraordinary.
+            <p class="font-display  max-md:text-center   leading-7 text-xl tracking-normal text-cream-parchment/80 max-w-xl mb-14">
+                <span class="max-md:hidden text-balance">Discover captivating fragrances chosen for those who appreciate
+                    elegance, individuality, and the art of making a lasting impression.
+                    Find the scent that speaks to you, from unforgettable evenings to
+                    the moments that make everyday life extraordinary.
                 </span>
                 <span class="md:hidden">
                     Discover your signature scent with captivating fragrances that bring elegance, individuality, and unforgettable moments.
@@ -107,12 +109,15 @@
 </section>
 
 <style>
-     .fade-in-test {
-        animation: fadeIn 2s ease-out 1s  both;
+    .fade-in-test {
+        animation: fadeIn 2s ease-out 0.2s both;
     }
-    .fade-in-test2{
-        animation: fadeIn2 1s ease-out  both;
-    } /*
+
+    .fade-in-test2 {
+        animation: fadeIn2 1s ease-out both;
+    }
+
+    /*
       .fade-in-test{
         opacity: 0.9;
 
@@ -123,6 +128,7 @@
             opacity: 0.1;
             transform: scale(1.02);
         }
+
         to {
             opacity: 0.7;
             transform: scale(1);

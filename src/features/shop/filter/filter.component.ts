@@ -23,7 +23,7 @@ export const FILTER_CONCENTRATIONS: readonly ConcentrationOption[] = [
 
 export const FILTER_SIZES: readonly number[] = [50, 100];
 export const FILTER_PRICE_MIN = 280;
-export const FILTER_PRICE_MAX = 450;
+export const FILTER_PRICE_MAX = 100000;
 
 @Component({
   selector: 'app-filter',
