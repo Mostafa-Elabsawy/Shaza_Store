@@ -1,0 +1,62 @@
+<main
+  class="relative isolate flex min-h-screen w-full items-center justify-center overflow-hidden bg-surface px-margin py-16 text-center lg:px-margin-desktop"
+  aria-labelledby="not-found-title">
+
+  <!-- Atmospheric background -->
+  <div class="not-found-pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="not-found-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute left-1/2 top-1/2 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-antique/10 sm:size-[42rem]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute left-1/2 top-1/2 size-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-gold-antique/10 sm:size-[32rem]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-40 -right-24 size-96 rounded-full bg-gold-antique/5 blur-3xl" aria-hidden="true"></div>
+
+  <div class="not-found-content relative z-10 flex w-full max-w-3xl flex-col items-center">
+
+    <p class="flex items-center gap-3 font-interface text-[10px] font-medium uppercase tracking-[0.3em] text-gold-champagne/80">
+      <span class="size-1 rotate-45 bg-gold-antique/80" aria-hidden="true"></span>
+      Maison Shaza · Error 404
+      <span class="size-1 rotate-45 bg-gold-antique/80" aria-hidden="true"></span>
+    </p>
+
+    <p class="not-found-code mt-6 select-none bg-linear-to-b from-gold-shimmer via-gold-antique to-gold-champagne bg-clip-text pb-2 font-display text-[clamp(7rem,24vw,15rem)] leading-[0.8] tracking-[-0.04em] text-transparent sm:mt-8" aria-hidden="true">
+      404
+    </p>
+
+    <div class="my-6 flex w-full max-w-xs items-center justify-center gap-4" aria-hidden="true">
+      <div class="h-px flex-1 bg-linear-to-r from-transparent via-gold-antique/40 to-gold-antique/70"></div>
+      <div class="flex items-center gap-1 text-gold-antique">
+        <span class="size-1 rotate-45 bg-gold-antique"></span>
+        <span class="material-symbols-outlined text-base">spa</span>
+        <span class="size-1 rotate-45 bg-gold-antique"></span>
+      </div>
+      <div class="h-px flex-1 bg-linear-to-l from-transparent via-gold-antique/40 to-gold-antique/70"></div>
+    </div>
+
+    <h1 id="not-found-title" class="font-display text-headline-lg-mobile tracking-tight text-cream-parchment text-balance sm:text-headline-lg">
+      A Scent of <span class="italic text-gold-champagne">Something Missing</span>
+    </h1>
+
+    <p class="mt-5 max-w-xl font-interface text-body-muted leading-relaxed text-primary-fixed-dim/80 sm:text-body-default">
+      It seems this fragrance has disappeared from our collection. The page you seek may have been moved, retired, or never existed.
+    </p>
+
+    <p class="mt-6 max-w-lg font-display text-lg italic leading-relaxed text-primary-fixed-dim/60">
+      Even the finest journeys sometimes take an unexpected turn.
+    </p>
+
+    <div class="mt-10 flex w-full flex-col justify-center gap-space-sm sm:flex-row sm:items-center sm:gap-space-md">
+      <a routerLink="/"
+        class="inline-flex h-12 w-full items-center justify-center bg-gold-antique px-space-xl py-4 font-label-caps text-label-caps uppercase tracking-[0.1rem] text-surface-container-lowest shadow-lg transition-colors duration-200 hover:bg-gold-shimmer active:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-shimmer motion-reduce:transition-none sm:w-auto">
+        Return to Homepage
+      </a>
+
+      <a routerLink="/shop"
+        class="inline-flex h-12 w-full items-center justify-center border border-gold-antique/60 px-space-xl py-4 font-label-caps text-label-caps uppercase tracking-[0.1rem] text-gold-shimmer transition-colors duration-200 hover:border-gold-antique hover:bg-emerald-surface active:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-shimmer motion-reduce:transition-none sm:w-auto">
+        Explore the Collection
+      </a>
+    </div>
+
+    <p class="mt-12 font-interface text-[9px] uppercase tracking-[0.28em] text-outline/50">
+      Haute Parfumerie · Grasse / Paris
+    </p>
+  </div>
+</main>

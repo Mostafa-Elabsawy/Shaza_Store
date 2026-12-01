@@ -9,6 +9,7 @@ import {
   validate,
 } from '@angular/forms/signals';
 import { NgTemplateOutlet } from '@angular/common';
+import { RouterLink } from '@angular/router';
 interface RegisterModel {
   fullName: string;
   email: string;
@@ -21,7 +22,7 @@ interface RegisterModel {
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormField, FormRoot, NgTemplateOutlet],
+  imports: [FormField, FormRoot, NgTemplateOutlet, RouterLink],
   templateUrl: './register.component.html',
 })
 export class RegisterComponent {

@@ -345,5 +345,13 @@
   .auth-error {
     @apply font-interface text-[10px] leading-[14px] font-medium text-error;
   }
+
+  /* Authentication action button */
+  .auth-button {
+    @apply w-full py-3 px-8 bg-gold-antique hover:bg-gold-champagne
+    active:scale-[0.99] font-label-caps font-semibold
+    transition-all duration-300 shadow-xl shadow-gold-antique/10
+    flex items-center justify-center gap-3 rounded;
+  }
 }
 

@@ -30,7 +30,7 @@ export class ShopComponent implements OnDestroy {
   toast = signal<string | null>(null);
   private toastTimer?: ReturnType<typeof setTimeout>;
 
-  compact = computed(() => this.desktopCols() === 4);
+  compact = computed(() => this.desktopCols() === 4 || this.mobileCols() === 2);
   private readonly MOBILE_GRID = {
     1: 'max-md:grid-cols-1',
     2: 'max-md:grid-cols-2',

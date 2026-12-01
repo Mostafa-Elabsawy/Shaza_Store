@@ -2,10 +2,11 @@ import { Routes } from '@angular/router';
 import { NavbarComponent } from '../shared/components/navbar/navbar.component';
 import { HomeComponent } from '../features/home/home.component';
 import { ShopComponent } from '../features/shop/shop.component';
-import { LoginComponent } from '../features/login/login.component';
-import { RegisterComponent } from '../features/register/register.component';
+import { LoginComponent } from '../features/auth/login/login.component';
+import { RegisterComponent } from '../features/auth/register/register.component';
 import { MainComponent } from '../layout/main/main.component';
 import { AuthComponent } from '../layout/auth/auth.component';
+import { NotFoundComponent } from '../features/not-found/not-found.component';
 export const routes: Routes = [
   {
     path: '',
@@ -39,5 +40,9 @@ export const routes: Routes = [
         component: RegisterComponent,
       },
     ],
+  },
+  {
+    path: '**',
+    component: NotFoundComponent,
   },
 ];

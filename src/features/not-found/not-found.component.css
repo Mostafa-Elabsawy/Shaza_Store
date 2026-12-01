@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+.not-found-pattern {
+  background-image: radial-gradient(var(--color-gold-antique) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.035;
+}
+
+.not-found-glow {
+  background: radial-gradient(
+    circle at 50% 45%,
+    var(--color-emerald-surface) 0%,
+    transparent 62%
+  );
+}
+
+.not-found-code {
+  filter: drop-shadow(
+    0 0 48px color-mix(in srgb, var(--color-gold-antique) 18%, transparent)
+  );
+}
+
+.not-found-content {
+  animation: not-found-rise 700ms ease-out both;
+}
+
+@keyframes not-found-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-content {
+    animation: none;
+  }
+}

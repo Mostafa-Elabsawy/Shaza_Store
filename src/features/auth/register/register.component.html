@@ -13,7 +13,9 @@
                     <div class="relative z-10 w-full max-w-xl flex flex-col items-center">
                         <!-- Brand Logo -->
                         <div class="flex items-center justify-center mb-4">
-                            <img src="Shaza.png" alt="SHAZA Fragrances" class="h-20  w-full mx-auto object-contain mb-3 drop-shadow-md">
+                            <a routerLink="/" class="block w-full">
+                                <img src="Shaza.png" alt="SHAZA Fragrances" class="h-20  w-full mx-auto object-contain mb-3 drop-shadow-md">
+                            </a>
                         </div>
                         <!-- Main Heading -->
                         <h1 class="font-display-hero text-display-hero-mobile text-5xl xl:text-6xl text-on-surface leading-[1.08] tracking-tight mb-6">
@@ -95,7 +97,9 @@
                     <div class="relative z-10 max-w-lg w-full mx-auto   ">
                         <!-- Brand Crest / Header Unit -->
                         <div class=" lg:hidden flex  items-center  justify-center">
-                            <img src="Shaza.png" alt="SHAZA Fragrances" class="max-sm:h-16 h-20 w-full  mx-auto object-contain mb-3 drop-shadow-md">
+                            <a routerLink="/" class="block w-full">
+                                <img src="Shaza.png" alt="SHAZA Fragrances" class="max-sm:h-16 h-20 w-full  mx-auto object-contain mb-3 drop-shadow-md">
+                            </a>
                         </div>
                         <div class="flex flex-col items-center text-center mb-10">
 
@@ -124,7 +128,9 @@
 
                 <!-- Brand Logo Header -->
                 <div class="text-center mb-6">
-                    <img alt="SHAZA Fragrances" class="h-12 w-full mx-auto object-contain drop-shadow-md mb-4" src="Shaza.png">
+                    <a routerLink="/" class="block">
+                        <img alt="SHAZA Fragrances" class="h-12 w-full mx-auto object-contain drop-shadow-md mb-4" src="Shaza.png">
+                    </a>
 
                     <h1 class="font-display text-3xl text-cream-parchment font-medium tracking-wide mt-1">Create Account</h1>
                     <p class="font-interface text-xs text-balance text-primary-fixed-dim tracking-wider mt-1.5"> Enter your personal details to establish your private patron profile and cellar dossier.
@@ -259,7 +265,7 @@
 
             <!-- Submit -->
             <div class="pt-3">
-                <button class="w-full py-3 px-8 bg-gold-antique hover:bg-gold-champagne active:scale-[0.99] text-emerald-abyss font-label-caps font-semibold transition-all duration-300 shadow-xl shadow-gold-antique/10 flex items-center justify-center gap-3 group rounded" type="submit">
+                <button class="auth-button text-emerald-abyss" type="submit">
                     <span>Create Account</span>
                 </button>
             </div>
@@ -272,7 +278,7 @@
         </div>
 
         <!-- Google Auth Button -->
-        <button class="w-full py-3 px-8 bg-gold-antique hover:bg-gold-champagne active:scale-[0.99] text-on-secondary-fixed font-label-caps font-semibold transition-all duration-300 shadow-xl shadow-gold-antique/10 flex items-center justify-center gap-3 group rounded" type="button" (click)="GoogleSignIn()">
+        <button class="auth-button text-on-secondary-fixed" type="button" (click)="GoogleSignIn()">
             <i class="fa-brands fa-google"></i>
             <span>Continue with Google</span>
         </button>
@@ -281,7 +287,7 @@
         <div class="mt-6 text-center ">
             <p class="font-interface text-xs tracking-wide text-cream-parchment/70 ">
                 Already Have an Account? 
-                <a class="text-gold-antique font-medium  underline decoration-gold-antique/60 underline-offset-4 hover:text-gold-shimmer hover:decoration-gold-shimmer transition-colors font-interface" routerLink="/register"> Log In</a>
+                <a routerLink ="/login" class="text-gold-antique font-medium  underline decoration-gold-antique/60 underline-offset-4 hover:text-gold-shimmer hover:decoration-gold-shimmer transition-colors font-interface" > Log In</a>
             </p>
         </div>
     </ng-template>
