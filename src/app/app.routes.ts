@@ -8,6 +8,7 @@ import { MainComponent } from '../layout/main/main.component';
 import { AuthComponent } from '../layout/auth/auth.component';
 import { NotFoundComponent } from '../features/not-found/not-found.component';
 import { ProductDetailsComponent } from '../features/product-details/product-details.component';
+import { ContactComponent } from '../features/contact/contact.component';
 export const routes: Routes = [
   {
     path: '',
@@ -30,6 +31,10 @@ export const routes: Routes = [
         path: 'shop',
         component: ShopComponent,
       },
+	  {
+		path:'contact',
+		component:ContactComponent
+	  }
     ],
   },
   {
