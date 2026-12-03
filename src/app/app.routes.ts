@@ -7,6 +7,7 @@ import { RegisterComponent } from '../features/auth/register/register.component'
 import { MainComponent } from '../layout/main/main.component';
 import { AuthComponent } from '../layout/auth/auth.component';
 import { NotFoundComponent } from '../features/not-found/not-found.component';
+import { ProductDetailsComponent } from '../features/product-details/product-details.component';
 export const routes: Routes = [
   {
     path: '',
@@ -21,6 +22,10 @@ export const routes: Routes = [
         path: 'home',
         component: HomeComponent,
       },
+	  {
+		path:'shop/:id',
+		component:ProductDetailsComponent,		
+	  },
       {
         path: 'shop',
         component: ShopComponent,

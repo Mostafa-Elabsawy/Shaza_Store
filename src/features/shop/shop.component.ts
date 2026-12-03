@@ -25,22 +25,17 @@ export class ShopComponent implements OnDestroy {
 
   // UI
   sheetOpen = signal(false);
-  mobileCols = signal<1 | 2>(1);
-  desktopCols = signal<3 | 4>(3); // desktop sits next to the sidebar, so 3 is the better default
+  catalogMode=signal<boolean>(true)
   toast = signal<string | null>(null);
   private toastTimer?: ReturnType<typeof setTimeout>;
 
-  compact = computed(() => this.desktopCols() === 4 || this.mobileCols() === 2);
-  private readonly MOBILE_GRID = {
-    1: 'max-md:grid-cols-1',
-    2: 'max-md:grid-cols-2',
+  compact = computed(() => this.catalogMode());
+  private readonly GRID = {
+    1: 'max-md:grid-cols-1 md:grid-cols-3' ,
+	2: 'max-md:grid-cols-2 md:grid-cols-4',
   } as const;
 
-  private readonly DESKTOP_GRID = {
-    3: 'md:grid-cols-3',
-    4: 'md:grid-cols-4',
-  } as const;
-  gridClass = computed<string[]>(() =>  [`${this.DESKTOP_GRID[this.desktopCols()]}` ,`${this.MOBILE_GRID[this.mobileCols()]}`]   );
+  gridClass = computed<string>(() =>  `${this.catalogMode() ? this.GRID[2]:this.GRID[1]}`);
 
   activeCount = computed(
     () =>

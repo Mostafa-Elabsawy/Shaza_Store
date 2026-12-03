@@ -1,5 +1,5 @@
-import { Component, input, model, output } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject, input, model, output } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Product } from '../../data/products';
 
 @Component({
@@ -19,5 +19,10 @@ export class ProductCardComponent {
   toggleWishlist() {
     this.wishlisted.update((v) => !v);
     this.wishlistToggle.emit(this.product());
+  }
+  router = inject(Router);
+  route = inject(ActivatedRoute);
+  navigateToDetails() {
+    this.router.navigate([this.product().id], { relativeTo: this.route });
   }
 }

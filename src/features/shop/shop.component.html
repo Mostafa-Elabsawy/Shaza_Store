@@ -36,7 +36,7 @@
 
                 <!-- Desktop sidebar -->
                 <aside class="hidden lg:block sticky top-22 h-[calc(100vh-100px)] mt-16" aria-label="Filters">
-                    <app-filter class="overflow-hidden" variant="sidebar"  [(selFamilies)]="selFamilies" [(selConcentrations)]="selConcentrations" [(selSizes)]="selSizes" [(maxPrice)]="maxPrice" />
+                    <app-filter class="overflow-hidden" variant="sidebar" [(selFamilies)]="selFamilies" [(selConcentrations)]="selConcentrations" [(selSizes)]="selSizes" [(maxPrice)]="maxPrice" />
                 </aside>
 
                 <!-- Products column -->
@@ -62,29 +62,27 @@
                                 </select>
                             </div>
 
-                            <!-- Mobile layout toggle (icon pill): 1 column / 2 columns -->
-                            <div class="flex items-center rounded-full border border-border-hairline bg-surface-container-low p-0.5 md:hidden" role="group" aria-label="Product layout">
-                                <button type="button" (click)="mobileCols.set(1)" aria-label="Single column list" class="flex h-8 w-9 items-center justify-center rounded-full transition-colors grid-cols-1" [class]="mobileCols() === 1 ? 'bg-gold-antique text-surface-container-lowest' : 'text-gold-champagne/70'">
+                            <!-- layout toggle  -->
+                            <div class="flex items-center rounded-full border border-border-hairline bg-surface-container-low p-0.5 " role="group" aria-label="Product layout">
+                                <button type="button" (click)="catalogMode.set(false)" aria-label="Single column list" class="md:hidden flex h-8 w-9 items-center justify-center rounded-full transition-colors grid-cols-1" [class]="!catalogMode()  ? 'bg-gold-antique text-surface-container-lowest' : 'text-gold-champagne/70'">
                                     <i class="fa fa-list text-[13px]"></i>
                                 </button>
-                                <button type="button" (click)="mobileCols.set(2)" aria-label="Two column grid"  class="flex h-8 w-9 items-center justify-center rounded-full transition-colors" [class]="mobileCols() === 2? 'bg-gold-antique text-surface-container-lowest' : 'text-gold-champagne/70'">
+                                <button type="button" (click)="catalogMode.set(true)" aria-label="Two column grid" class=" md:hidden flex h-8 w-9 items-center justify-center rounded-full transition-colors" [class]="catalogMode() ? 'bg-gold-antique text-surface-container-lowest' : 'text-gold-champagne/70'">
                                     <i class="fa fa-table-cells-large text-[13px]"></i>
+                                </button>
+
+                                <button type="button" (click)="catalogMode.set(false)" aria-label="Single column list" class="max-md:hidden flex h-8 w-9 items-center justify-center rounded-full transition-colors grid-cols-1" [class]="!catalogMode()  ? 'bg-gold-antique text-surface-container-lowest' : 'text-gold-champagne/70'">
+                                    <i class="fa fa-table-cells-large text-[13px]"></i>
+                                </button>
+                                <button type="button" (click)="catalogMode.set(true)" aria-label="Two column grid" class="max-md:hidden flex h-8 w-9 items-center justify-center rounded-full transition-colors" [class]="catalogMode() ? 'bg-gold-antique text-surface-container-lowest' : 'text-gold-champagne/70'">
+                                    <i class="fa fa-grip text-[13px]"></i>
                                 </button>
                             </div>
 
-                            <!-- Desktop layout toggle: 3 / 4 columns -->
-                            <div class="hidden items-center gap-space-xs rounded border border-border-hairline bg-surface-container-low p-1 md:flex" role="group" aria-label="Product layout">
-                                <button type="button" (click)="desktopCols.set(3)" title="3 Columns View" aria-label="3 columns" class="rounded size-9 p-1 transition-colors" [class]="desktopCols() === 3 ? 'bg-gold-antique text-surface-container-lowest' : 'text-gold-champagne/70'">
-                                    <i class="fa fa-table-cells-large text-[15px]"></i>
-                                </button>
-                                <button type="button" (click)="desktopCols.set(4)" title="4 Columns View" aria-label="4 columns" class="rounded size-9  p-1 transition-colors" [class]="desktopCols() === 4 ? 'bg-gold-antique text-surface-container-lowest' : 'text-gold-champagne/70'">
-                                    <i class="fa fa-grip text-[15px]"></i>
-                                </button>
-                            </div>
                         </div>
                     </div>
 
-                    <div  class="grid gap-3 transition-all duration-300 grid-cols-4" [ngClass]="gridClass()">
+                    <div class="grid gap-3 transition-all duration-300 grid-cols-4" [ngClass]="gridClass()">
                         @for (p of filtered(); track p.id) {
                         <app-product-card class="block h-full" [product]="p" [compact]="compact()" (quickAdd)="quickAdd($event)">
                         </app-product-card>
@@ -99,14 +97,14 @@
                             <p class="mx-auto mb-space-lg max-w-lg font-body-muted text-body-muted text-on-surface-variant">
                                 Our library features strictly limited small-batch distillations. Try adjusting your olfactive family or concentration preferences to discover available flacons.
                             </p>
-                            <button type="button" (click)="resetFilters()" class="bg-gradient-to-r from-gold-antique to-secondary-fixed px-space-lg py-space-md font-label-caps text-label-caps font-semibold uppercase tracking-widest text-surface-container-lowest shadow-[0_4px_16px_rgba(212,175,55,0.2)] transition-all hover:brightness-110">
+                            <button type="button" (click)="resetFilters()" class="bg-lineaer-to-r from-gold-antique to-secondary-fixed px-space-lg py-space-md font-label-caps text-label-caps font-semibold uppercase tracking-widest text-surface-container-lowest shadow-[0_4px_16px_rgba(212,175,55,0.2)] transition-all hover:brightness-110">
                                 Reset All Filters
                             </button>
                         </div>
 
                         }
                     </div>
-                    
+
                 </div>
             </div>
         </div>

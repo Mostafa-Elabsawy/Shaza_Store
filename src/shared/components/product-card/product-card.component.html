@@ -3,19 +3,20 @@
     <!-- Product Image -->
     <div class=" relative aspect-4/5 w-full overflow-hidden bg-surface-container-lowest">
         <!-- Product Image -->
-        <img [src]="product().image" [alt]="product().alt" (error)="$event.target.src = './perfume.png'" loading="lazy" class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+        <img (click)="navigateToDetails()" [src]="product().image" [alt]="product().alt" (error)="$event.target.src = './perfume.png'" loading="lazy" class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
 
         <!-- Wishlist Toggle -->
         <button type="button" (click)="toggleWishlist()" [attr.aria-pressed]="wishlisted()" [attr.aria-label]="'Toggle wishlist for ' + product().name" class="absolute right-2 top-2 z-2 grid size-9 place-items-center rounded-full border border-border-hairline bg-emerald-elevated  backdrop-blur-sm transition-colors hover:border-gold-antique lg:right-3 lg:top-3">
-            <i class="fa fa-heart text-base leading-none heart-icon" [class.text-gold-antique]="wishlisted()" [class.text-cream-parchment]="!wishlisted()" [class.heart-pop]="wishlisted()"></i> </button>
+            <i class="fa fa-heart text-base leading-none heart-icon" [class.text-gold-antique]="wishlisted()" [class.text-cream-parchment]="!wishlisted()" [class.heart-pop]="wishlisted()"></i>
+        </button>
 
         <!-- Product Badge -->
         @if (product().badge === 'Bestseller') {
-        <div class="absolute left-2 top-2 border border-border-hairline bg-emerald-surface/90 px-space-sm py-1 font-label-caps text-label-caps uppercase tracking-widest text-gold-shimmer backdrop-blur-sm lg:left-3 lg:top-3">
-            Bestseller
+        <div class="absolute  rounded-ee-lg rounded-ss-lg  px-2 py-1.5 left-2 top-2 border border-border-hairline bg-emerald-surface/90  font-label-caps text-label-caps uppercase tracking-widest text-gold-shimmer backdrop-blur-sm lg:left-3 lg:top-3">
+            Best seller
         </div>
         } @else if (product().badge === 'New Harvest') {
-        <div class="absolute left-2 top-2 bg-secondary-fixed px-space-sm py-1 font-label-caps text-label-caps uppercase tracking-widest text-on-secondary-fixed lg:left-3 lg:top-3">
+        <div class="absolute rounded-ss-lg rounded-ee-lg left-2 top-2 bg-secondary-fixed px-2 py-1.5 font-label-caps text-label-caps uppercase tracking-widest text-on-secondary-fixed lg:left-3 lg:top-3">
             New Harvest
         </div>
         }
@@ -33,7 +34,7 @@
         <div>
             <!-- Product Concentration & Size -->
             <span class="block font-label-caps text-xs font-medium uppercase tracking-widest text-gold-champagne">
-                <span class="">Concentration • </span>{{ product().size }}ml
+                <span [class.max-sm:hidden]="compact()">Concentration • </span>{{ product().size }}ml
             </span>
 
             <!-- Product Name -->
@@ -55,33 +56,50 @@
         </div>
 
         <!-- Purchase Button -->
-        <button type="button" class="mt-space-sm lg:mt-space-md w-full py-3 bg-surface-container-high hover:bg-gold-antique text-cream-parchment hover:text-surface-container-lowest border border-border-hairline hover:border-gold-antique font-label-caps text-label-caps uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-space-xs">
+        <button type="button" class="mt-space-sm lg:mt-space-md w-full py-3 bg-gold-antique text-surface-container-lowest border border-border-hairline hover:border-gold-antique font-label-caps text-label-caps uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-space-xs">
             <i class="fa fa-shopping-bag text-sm"></i>
             <span>Purchase</span>
         </button>
     </div>
 </article>
 <style>
-   .heart-icon {
-  display: inline-block;          /* transforms need this; .fa usually sets it already */
-  transition: color .25s ease;
-}
+    .heart-icon {
+        display: inline-block;
+        /* transforms need this; .fa usually sets it already */
+        transition: color .25s ease;
+    }
 
-.heart-pop {
-  animation: heart-pop .55s cubic-bezier(.2, 1.6, .4, 1);
-}
+    .heart-pop {
+        animation: heart-pop .55s cubic-bezier(.2, 1.6, .4, 1);
+    }
 
-@keyframes heart-pop {
-  0%   { transform: scale(1); }
-  18%  { transform: scale(.7); }
-  55%  { transform: scale(1.25) rotate(-6deg); }
-  78%  { transform: scale(.94) rotate(3deg); }
-  100% { transform: scale(1) rotate(0); }
-}
+    @keyframes heart-pop {
+        0% {
+            transform: scale(1);
+        }
 
-@media (prefers-reduced-motion: reduce) {
-  .heart-pop { animation: none; }
-}
+        18% {
+            transform: scale(.7);
+        }
+
+        55% {
+            transform: scale(1.25) rotate(-6deg);
+        }
+
+        78% {
+            transform: scale(.94) rotate(3deg);
+        }
+
+        100% {
+            transform: scale(1) rotate(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .heart-pop {
+            animation: none;
+        }
+    }
 
     .wishlist-pop:active {
         animation: wishlist-pop 1s ease-in-out;

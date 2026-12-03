@@ -5,52 +5,85 @@
             <span class="font-label-caps text-label-caps text-gold-antique uppercase tracking-[0.3em] block mb-space-xs">✦ <span class="text-gold-champagne">DISCOVER YOUR SCENT</span> ✦</span>
             <h2 class="font-display text-headline-lg max-md:text-[2.5rem]  text-cream-parchment mb-space-sm">World of Fragrances</h2>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter-desktop">
+        <div class="flex justify-center lg:gap-8 sm:gap-6   flex-wrap ">
+
+<div class="@container w-full min-w-0 relative overflow-hidden group/marquee">
+    <!-- Left shadow -->
+    <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-32 bg-linear-to-r from-background to-transparent"></div>
+    <!-- Right shadow -->
+    <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-32 bg-linear-to-l from-background to-transparent"></div>
+
+    <div class="marquee-track flex w-max">
+
+        @for (copy of [0, 1]; track copy) {
+        <div class="flex gap-6 pr-6 shrink-0" [attr.aria-hidden]="copy === 1 ? 'true' : null">
 
             @for (chapter of chapters; track chapter.id) {
-            <div class="relative group bg-surface border border-border-hairline overflow-hidden flex flex-col">
+            <div class="shrink-0 w-[85cqw] sm:w-[calc((100cqw-1.5rem)/2)] lg:w-[calc((100cqw-3rem)/3)] relative group bg-surface border border-border-hairline overflow-hidden flex flex-col">
 
                 <!-- Image -->
-                <div class="h-80 w-full overflow-hidden relative">
-                    <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700" [style.background-image]="'url(' + chapter.image + ')'" [attr.aria-label]="chapter.alt" role="img">
-                    </div>
-
-                    <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
-
-                    <span class="absolute top-6 left-6 font-label-caps text-label-caps tracking-widest text-gold-champagne uppercase border border-border-hairline px-3 py-1 bg-surface-dim/80">
-                        {{ chapter.label }}
-                    </span>
+                <div class="w-full md:aspect-5/6 aspect-6/5 overflow-hidden relative p-2">
+                    <img [src]="chapter.image" [alt]="chapter.alt" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700" />
+                    <div class="absolute inset-0 bg-linear-to-t from-surface via-surface/40 to-transparent"></div>
                 </div>
 
                 <!-- Content -->
-                <div class="p-space-lg flex-1 flex flex-col justify-between">
-
+                <div class="py-4 px-4 flex-1 flex flex-col justify-between">
                     <div>
                         <h3 class="font-headline-md text-headline-md text-cream-parchment mb-space-xs group-hover:text-gold-champagne transition-colors">
                             {{ chapter.title }}
                         </h3>
-
-                        <p class="font-label-caps uppercase text-label-caps text-gold-champagne uppercase tracking-widest mb-space-md">
+                        <p class="font-label-caps uppercase text-label-caps text-gold-champagne tracking-widest mb-space-md">
                             {{ chapter.notes }}
                         </p>
-
-                        <p class="max-sm:hidden font-body-default text-body-default leading-5 text-on-surface-variant mb-space-lg">
+                        <p class=" font-body-default text-body-default leading-5 text-on-surface-variant mb-space-lg">
                             {{ chapter.description }}
                         </p>
                     </div>
 
                     <!-- Footer -->
                     <div class="pt-space-md border-t border-border-hairline/60 flex items-center justify-between">
-
                         <span class="font-body-muted text-body-muted text-gold-champagne/90">
                             {{ chapter.compositions }} Compositions
                         </span>
-
                     </div>
                 </div>
             </div>
             }
 
         </div>
+        }
+
+    </div>
+</div>
+
+        </div>
     </div>
 </section>
+<style>
+    @keyframes marquee {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    .marquee-track {
+        animation: marquee 15s linear infinite;
+    }
+
+    /* pause when hovering anywhere over the carousel */
+    .marquee-track:hover {
+        animation-play-state: paused;
+    }
+
+    /* respect users who prefer less motion */
+    @media (prefers-reduced-motion: reduce) {
+        .marquee-track {
+            animation: none;
+        }
+    }
+</style>
