@@ -337,7 +337,7 @@
 
   /* Password visibility button */
   .auth-password-toggle {
-    @apply absolute right-3.5 text-outline/60 hover:text-secondary
+    @apply absolute right-4 text-outline/60 hover:text-secondary
     transition-colors flex items-center;
   }
 

@@ -1,0 +1,112 @@
+<!-- ============ SECTION 1: OUR STORY ============ -->
+<section class="relative w-full overflow-hidden bg-surface border-b border-gold-antique/15">
+    <!-- Atmosphere -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-elevated/40 via-surface to-surface-container-lowest" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 opacity-[0.03] bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:28px_28px]" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-margin sm:px-margin-tablet lg:px-margin-desktop py-space-xl lg:py-space-xxl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl lg:gap-gutter-desktop items-center">
+
+            <!-- Editorial copy -->
+            <div class="lg:col-span-5 flex flex-col gap-space-md">
+                <div class="flex items-center gap-space-sm text-gold-champagne">
+                    <span class="w-8 h-px bg-gold-antique" aria-hidden="true"></span>
+                    <span class="font-label-caps text-label-caps tracking-[0.3em] uppercase">Our Story</span>
+                    <span class="w-1.5 h-1.5 bg-gold-antique rotate-45" aria-hidden="true"></span>
+                </div>
+                <h1 class="font-display-hero text-display-hero-mobile lg:text-display-hero text-cream-parchment font-normal tracking-tight text-balance">
+                    More Than a Fragrance. An <span class="italic text-gold-antique">Identity.</span>
+                </h1>
+                <p class="font-body-lead text-body-lead text-on-surface-variant leading-relaxed text-pretty max-w-prose">
+                    Born from a reverence for rare botanicals and unhurried craftsmanship, SHAZA Fragrances composes extraits that linger in memory long after a room is left behind. Guided by a passion for purity and architectural form, each flacon is conceived as an intimate signature—bridging timeless Eastern resinous depth with quiet Parisian restraint.
+                </p>
+            </div>
+
+            <!-- Editorial image -->
+            <div class="lg:col-span-7">
+                <div class="relative">
+                    <div class="pointer-events-none absolute -inset-3 hidden lg:block border border-gold-antique/10" aria-hidden="true"></div>
+                    <div class="relative w-full aspect-4/5 sm:aspect-16/11 lg:aspect-5/4 overflow-hidden border border-gold-antique/20 bg-surface-container-lowest shadow-2xl shadow-black/30">
+                        <img class="w-full h-full object-cover" [src]="storyImage" loading="eager" decoding="async"
+                             alt="Two faceted emerald and champagne gold SHAZA Fragrances crystal flacons resting on stone inside a sunlit botanical glasshouse">
+                        <div class="absolute inset-0 bg-linear-to-t from-surface-dim/60 via-transparent to-transparent pointer-events-none"></div>
+                        <span class="absolute top-2 left-2 w-3 h-3 border-t border-l border-gold-antique/60 pointer-events-none" aria-hidden="true"></span>
+                        <span class="absolute top-2 right-2 w-3 h-3 border-t border-r border-gold-antique/60 pointer-events-none" aria-hidden="true"></span>
+                        <span class="absolute bottom-2 left-2 w-3 h-3 border-b border-l border-gold-antique/60 pointer-events-none" aria-hidden="true"></span>
+                        <span class="absolute bottom-2 right-2 w-3 h-3 border-b border-r border-gold-antique/60 pointer-events-none" aria-hidden="true"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SECTION 2: OUR PHILOSOPHY ============ -->
+<section class="relative w-full overflow-hidden py-space-xxl bg-surface-container-low border-b border-gold-antique/15">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,var(--color-emerald-surface)_0%,transparent_60%)] opacity-60" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-margin sm:px-margin-tablet lg:px-margin-desktop">
+        <div class="max-w-2xl mb-space-xl">
+            <div class="flex items-center gap-space-xs mb-space-sm" aria-hidden="true">
+                <span class="w-1.5 h-1.5 bg-gold-antique rotate-45"></span>
+                <span class="w-8 h-px bg-gold-antique/60"></span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-cream-parchment mb-space-sm text-balance">
+                Our <span class="italic text-gold-antique">Philosophy</span>
+            </h2>
+            <p class="font-body-lead text-body-lead text-on-surface-variant leading-relaxed text-pretty">
+                Three guiding principles define every composition—from the first drop of raw essence to the moment it meets the skin.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg lg:gap-gutter-desktop">
+            @for (p of principles; track p.number) {
+                <div class="group relative flex flex-col gap-space-sm border border-gold-antique/20 bg-surface p-space-lg lg:p-space-xl transition-colors duration-300 hover:border-gold-antique/45">
+                    <span class="absolute top-2 left-2 w-2.5 h-2.5 border-t border-l border-gold-antique/40 pointer-events-none transition-colors duration-300 group-hover:border-gold-antique/70" aria-hidden="true"></span>
+                    <span class="absolute top-2 right-2 w-2.5 h-2.5 border-t border-r border-gold-antique/40 pointer-events-none transition-colors duration-300 group-hover:border-gold-antique/70" aria-hidden="true"></span>
+                    <span class="absolute bottom-2 left-2 w-2.5 h-2.5 border-b border-l border-gold-antique/40 pointer-events-none transition-colors duration-300 group-hover:border-gold-antique/70" aria-hidden="true"></span>
+                    <span class="absolute bottom-2 right-2 w-2.5 h-2.5 border-b border-r border-gold-antique/40 pointer-events-none transition-colors duration-300 group-hover:border-gold-antique/70" aria-hidden="true"></span>
+
+                    <div class="flex items-center justify-between gap-space-sm">
+                        <span class="font-display text-5xl leading-none text-gold-antique/30 tabular-nums transition-colors duration-300 group-hover:text-gold-antique/60">{{ p.number }}</span>
+                        <span class="w-8 h-px bg-gold-antique/30 transition-colors duration-300 group-hover:bg-gold-antique/60" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="font-display text-headline-sm md:text-headline-md text-cream-parchment font-normal transition-colors duration-300 group-hover:text-gold-champagne">{{ p.title }}</h3>
+                    <p class="font-body-default text-body-default text-on-surface-variant leading-relaxed text-pretty">
+                        “{{ p.quote }}”
+                    </p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ============ SECTION 3: CLOSING STATEMENT ============ -->
+<section class="relative w-full overflow-hidden bg-surface-dim border-t border-gold-antique/15">
+    <div class="absolute inset-0 z-0" aria-hidden="true">
+        <div class="w-full h-full bg-cover bg-center opacity-50"
+             [style.background-image]="'url(' + closingImage + ')'"></div>
+        <div class="absolute inset-0 bg-surface/80"></div>
+        <div class="absolute inset-0 bg-linear-to-t from-surface via-surface/60 to-surface/85"></div>
+        <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:28px_28px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-margin sm:px-margin-tablet lg:px-margin-desktop py-space-xxl text-center flex flex-col items-center gap-space-md">
+        <div class="flex items-center justify-center gap-space-sm" aria-hidden="true">
+            <span class="w-10 h-px bg-gold-antique/60"></span>
+            <span class="w-1.5 h-1.5 bg-gold-antique rotate-45"></span>
+            <span class="w-10 h-px bg-gold-antique/60"></span>
+        </div>
+        <h2 class="font-display-hero text-display-hero-mobile md:text-headline-lg lg:text-display-hero text-cream-parchment font-normal tracking-tight text-balance">
+            Discover a Fragrance That <span class="italic text-gold-antique">Speaks</span> Before You Do.
+        </h2>
+        <p class="font-body-lead text-body-lead text-on-surface-variant max-w-xl leading-relaxed text-pretty">
+            Find the scent that reflects your presence, personality, and individuality.
+        </p>
+        <a routerLink="/shop"
+           class="group inline-flex w-full sm:w-auto items-center justify-center gap-space-sm bg-gold-antique hover:bg-gold-shimmer text-surface-container-lowest font-label-caps text-label-caps uppercase tracking-[0.25em] px-space-xl py-4 font-semibold shadow-[0_4px_20px_rgba(212,175,55,0.2)] transition-all duration-300">
+            Explore the Collection
+            <span class="material-symbols-outlined text-lg leading-none transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+        </a>
+    </div>
+</section>
